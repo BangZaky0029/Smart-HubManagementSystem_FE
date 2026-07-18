@@ -86,18 +86,18 @@ export default function RoomsPage() {
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card p-8 w-full max-w-lg">
             <h2 className="text-xl font-bold text-white mb-6">{editing ? 'Edit' : 'Tambah'} Room</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label className="block text-sm text-dark-300 mb-1">Name</label><input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="input-field" required /></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Code</label><input value={form.code} onChange={e => setForm({ ...form, code: e.target.value })} className="input-field" required /></div>
               </div>
               <div><label className="block text-sm text-dark-300 mb-1">Description</label><textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} className="input-field" rows={2} /></div>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div><label className="block text-sm text-dark-300 mb-1">Capacity</label><input type="number" min="1" value={form.capacity} onChange={e => setForm({ ...form, capacity: e.target.value })} className="input-field" /></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Status</label><select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="input-field">{['available','occupied','maintenance'].map(s=><option key={s} value={s}>{s}</option>)}</select></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Rate/Hour</label><input type="number" min="0" value={form.hourly_rate} onChange={e => setForm({ ...form, hourly_rate: e.target.value })} className="input-field" /></div>
               </div>
               <div><label className="block text-sm text-dark-300 mb-1">Facilities (comma separated)</label><input value={form.facilities} onChange={e => setForm({ ...form, facilities: e.target.value })} className="input-field" placeholder="WiFi, AC, Projector" /></div>
-              <div className="flex gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Simpan</button><button type="button" onClick={() => setShowModal(false)} className="btn-secondary flex-1">Batal</button></div>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Simpan</button><button type="button" onClick={() => setShowModal(false)} className="btn-secondary flex-1">Batal</button></div>
             </form>
           </motion.div>
         </div>

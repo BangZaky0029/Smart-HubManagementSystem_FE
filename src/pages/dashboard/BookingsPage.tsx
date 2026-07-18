@@ -58,10 +58,6 @@ export default function BookingsPage() {
   }, []);
 
   const openModal = () => {
-    const defaultId =
-      form.bookable_type === 'equipment'
-        ? equipmentList[0]?.id?.toString() || ''
-        : roomList[0]?.id?.toString() || '';
     setForm({
       bookable_type: 'equipment',
       bookable_id: equipmentList[0]?.id?.toString() || '',
@@ -151,18 +147,19 @@ export default function BookingsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <h1 className="text-3xl font-bold text-white">Bookings</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">Bookings</h1>
           <p className="text-dark-400">Kelola jadwal peminjaman</p>
         </motion.div>
-        <button onClick={openModal} className="btn-primary flex items-center gap-2">
+        <button onClick={openModal} className="btn-primary flex items-center justify-center gap-2 w-full sm:w-auto">
           <HiOutlinePlus className="w-5 h-5" /> Buat Booking
         </button>
       </div>
 
       <div className="glass-card overflow-hidden">
-        <table className="w-full text-left">
+        <div className="overflow-x-auto">
+        <table className="w-full text-left min-w-[840px]">
           <thead>
             <tr className="border-b border-dark-700/50 bg-dark-800/30">
               {['ID', 'User', 'Type', 'Item', 'Start', 'End', 'Status', 'Actions'].map((h) => (
@@ -214,6 +211,7 @@ export default function BookingsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Create Booking Modal */}
@@ -258,7 +256,7 @@ export default function BookingsPage() {
               </div>
 
               {/* Date/Time */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-dark-300 mb-1">Start Time</label>
                   <input
@@ -292,7 +290,7 @@ export default function BookingsPage() {
                 />
               </div>
 
-              <div className="flex gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button type="submit" className="btn-primary flex-1">
                   Buat Booking
                 </button>

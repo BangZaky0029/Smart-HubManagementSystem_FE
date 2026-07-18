@@ -32,27 +32,28 @@ export default function CheckInsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <h1 className="text-3xl font-bold text-white">Check-Ins</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">Check-Ins</h1>
           <p className="text-dark-400">Record & view check-in/check-out peralatan</p>
         </motion.div>
-        <button onClick={() => { setShowForm(true); setForm({ booking_id: bookingId, type: 'check_in', condition_notes: '' }); }} className="btn-primary flex items-center gap-2">
+        <button onClick={() => { setShowForm(true); setForm({ booking_id: bookingId, type: 'check_in', condition_notes: '' }); }} className="btn-primary flex items-center justify-center gap-2 w-full sm:w-auto">
           <HiOutlineClipboardCheck className="w-5 h-5" /> New Check-In
         </button>
       </div>
 
       <div className="glass-card p-4 mb-6">
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <input value={bookingId} onChange={e => setBookingId(e.target.value)} className="input-field flex-1" placeholder="Masukkan Booking ID..." type="number" />
-          <button onClick={searchCheckIns} className="btn-primary">Cari</button>
+          <button onClick={searchCheckIns} className="btn-primary w-full sm:w-auto">Cari</button>
         </div>
       </div>
 
       {searched && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass-card overflow-hidden">
           <div className="p-4 border-b border-dark-700/50"><h3 className="font-semibold text-white">Check-In History - Booking #{bookingId}</h3></div>
-          <table className="w-full text-left">
+          <div className="overflow-x-auto">
+          <table className="w-full text-left min-w-[640px]">
             <thead><tr className="border-b border-dark-700/50 bg-dark-800/30">
               {['ID','Type','User','Checked At','Condition Notes'].map(h => <th key={h} className="px-6 py-3 text-xs font-semibold text-dark-400 uppercase">{h}</th>)}
             </tr></thead>
@@ -69,6 +70,7 @@ export default function CheckInsPage() {
               {!checkIns.length && <tr><td colSpan={5} className="px-6 py-8 text-center text-dark-500">Belum ada check-in</td></tr>}
             </tbody>
           </table>
+          </div>
         </motion.div>
       )}
 
@@ -80,7 +82,7 @@ export default function CheckInsPage() {
               <div><label className="block text-sm text-dark-300 mb-1">Booking ID</label><input type="number" value={form.booking_id} onChange={e => setForm({ ...form, booking_id: e.target.value })} className="input-field" required /></div>
               <div><label className="block text-sm text-dark-300 mb-1">Type</label><select value={form.type} onChange={e => setForm({ ...form, type: e.target.value })} className="input-field"><option value="check_in">Check In</option><option value="check_out">Check Out</option></select></div>
               <div><label className="block text-sm text-dark-300 mb-1">Condition Notes</label><textarea value={form.condition_notes} onChange={e => setForm({ ...form, condition_notes: e.target.value })} className="input-field" rows={3} placeholder="Catatan kondisi peralatan..." /></div>
-              <div className="flex gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Submit</button><button type="button" onClick={() => setShowForm(false)} className="btn-secondary flex-1">Batal</button></div>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Submit</button><button type="button" onClick={() => setShowForm(false)} className="btn-secondary flex-1">Batal</button></div>
             </form>
           </motion.div>
         </div>

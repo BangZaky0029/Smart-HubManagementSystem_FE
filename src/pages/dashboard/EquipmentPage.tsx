@@ -52,12 +52,12 @@ export default function EquipmentPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <h1 className="text-3xl font-bold text-white">Equipment</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">Equipment</h1>
           <p className="text-dark-400">Kelola inventaris peralatan studio</p>
         </motion.div>
-        {isAdmin && <button onClick={openCreate} className="btn-primary flex items-center gap-2"><HiOutlinePlus className="w-5 h-5" /> Tambah</button>}
+        {isAdmin && <button onClick={openCreate} className="btn-primary flex items-center justify-center gap-2 w-full sm:w-auto"><HiOutlinePlus className="w-5 h-5" /> Tambah</button>}
       </div>
 
       <div className="glass-card p-4 mb-6">
@@ -67,7 +67,8 @@ export default function EquipmentPage() {
       </div>
 
       <div className="glass-card overflow-hidden">
-        <table className="w-full text-left">
+        <div className="overflow-x-auto">
+        <table className="w-full text-left min-w-[720px]">
           <thead><tr className="border-b border-dark-700/50 bg-dark-800/30">
             {['Code','Name','Category','Status','Condition','Qty','Rate/Day', isAdmin ? 'Actions' : ''].filter(Boolean).map(h => <th key={h} className="px-6 py-4 text-xs font-semibold text-dark-400 uppercase tracking-wider">{h}</th>)}
           </tr></thead>
@@ -90,6 +91,7 @@ export default function EquipmentPage() {
             {!items.length && <tr><td colSpan={8} className="px-6 py-12 text-center text-dark-500">Tidak ada data equipment</td></tr>}
           </tbody>
         </table>
+        </div>
       </div>
 
       {showModal && (
@@ -98,20 +100,20 @@ export default function EquipmentPage() {
             <h2 className="text-xl font-bold text-white mb-6">{editing ? 'Edit' : 'Tambah'} Equipment</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div><label className="block text-sm text-dark-300 mb-1">Category</label><select value={form.category_id} onChange={e => setForm({ ...form, category_id: e.target.value })} className="input-field" required>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label className="block text-sm text-dark-300 mb-1">Name</label><input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="input-field" required /></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Code</label><input value={form.code} onChange={e => setForm({ ...form, code: e.target.value })} className="input-field" required /></div>
               </div>
               <div><label className="block text-sm text-dark-300 mb-1">Description</label><textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} className="input-field" rows={2} /></div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label className="block text-sm text-dark-300 mb-1">Status</label><select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="input-field">{['available','in_use','maintenance','retired'].map(s => <option key={s} value={s}>{s}</option>)}</select></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Condition</label><select value={form.condition} onChange={e => setForm({ ...form, condition: e.target.value })} className="input-field">{['excellent','good','fair','poor'].map(s => <option key={s} value={s}>{s}</option>)}</select></div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label className="block text-sm text-dark-300 mb-1">Quantity</label><input type="number" min="1" value={form.quantity} onChange={e => setForm({ ...form, quantity: e.target.value })} className="input-field" /></div>
                 <div><label className="block text-sm text-dark-300 mb-1">Daily Rate (Rp)</label><input type="number" min="0" value={form.daily_rate} onChange={e => setForm({ ...form, daily_rate: e.target.value })} className="input-field" /></div>
               </div>
-              <div className="flex gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Simpan</button><button type="button" onClick={() => setShowModal(false)} className="btn-secondary flex-1">Batal</button></div>
+              <div className="flex flex-col sm:flex-row gap-3 pt-2"><button type="submit" className="btn-primary flex-1">Simpan</button><button type="button" onClick={() => setShowModal(false)} className="btn-secondary flex-1">Batal</button></div>
             </form>
           </motion.div>
         </div>
